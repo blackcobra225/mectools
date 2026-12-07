@@ -1,0 +1,356 @@
+[
+  {
+    "id": 1,
+    "name": "PhET Interactive Simulations",
+    "url": "https://phet.colorado.edu/",
+    "description": "Interactive science and mathematics simulations for exploring concepts through experiments.",
+    "category": "Science",
+    "subcategory": "Physics",
+    "type": "Interactive Simulation",
+    "subjects": [
+      "Physics",
+      "Chemistry",
+      "Biology",
+      "Mathematics"
+    ],
+    "level": [
+      "School",
+      "University"
+    ],
+    "access": "Free",
+    "login": "Not required for many simulations",
+    "platform": "Web",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "virtual lab",
+      "experiments",
+      "STEM"
+    ],
+    "featured": true
+  },
+  {
+    "id": 2,
+    "name": "GeoGebra",
+    "url": "https://www.geogebra.org/",
+    "description": "Dynamic mathematics tools for geometry, algebra, graphing, statistics and calculus.",
+    "category": "Mathematics",
+    "subcategory": "Geometry",
+    "type": "Interactive Activity",
+    "subjects": [
+      "Mathematics"
+    ],
+    "level": [
+      "School",
+      "University"
+    ],
+    "access": "Free",
+    "login": "Optional",
+    "platform": "Web",
+    "language": [
+      "Multiple"
+    ],
+    "tags": [
+      "geometry",
+      "algebra",
+      "graphing"
+    ],
+    "featured": true
+  },
+  {
+    "id": 3,
+    "name": "Tinkercad Circuits",
+    "url": "https://www.tinkercad.com/circuits",
+    "description": "Build and simulate electronic circuits, Arduino projects and basic components in a browser.",
+    "category": "ICT & Computing",
+    "subcategory": "Electronics",
+    "type": "Virtual Lab",
+    "subjects": [
+      "ICT",
+      "Electronics",
+      "Engineering"
+    ],
+    "level": [
+      "School",
+      "Beginner"
+    ],
+    "access": "Free",
+    "login": "Required",
+    "platform": "Web",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "Arduino",
+      "circuits",
+      "electronics"
+    ],
+    "featured": true
+  },
+  {
+    "id": 4,
+    "name": "Scratch",
+    "url": "https://scratch.mit.edu/",
+    "description": "Create interactive stories, games and animations while learning computational thinking.",
+    "category": "ICT & Computing",
+    "subcategory": "Programming",
+    "type": "Educational Game",
+    "subjects": [
+      "ICT",
+      "Programming"
+    ],
+    "level": [
+      "Primary",
+      "School",
+      "Beginner"
+    ],
+    "access": "Free",
+    "login": "Optional",
+    "platform": "Web",
+    "language": [
+      "Multiple"
+    ],
+    "tags": [
+      "coding",
+      "blocks",
+      "game design"
+    ],
+    "featured": false
+  },
+  {
+    "id": 5,
+    "name": "NASA Eyes",
+    "url": "https://eyes.nasa.gov/",
+    "description": "Explore planets, spacecraft and missions through interactive 3D visualisations.",
+    "category": "Science",
+    "subcategory": "Astronomy",
+    "type": "3D & VR Experience",
+    "subjects": [
+      "Science",
+      "Astronomy"
+    ],
+    "level": [
+      "School",
+      "University"
+    ],
+    "access": "Free",
+    "login": "Not required",
+    "platform": "Web",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "space",
+      "solar system",
+      "3D"
+    ],
+    "featured": true
+  },
+  {
+    "id": 6,
+    "name": "iCivics",
+    "url": "https://www.icivics.org/",
+    "description": "Civic education games and classroom resources about government, citizenship and democracy.",
+    "category": "Political Science",
+    "subcategory": "Government",
+    "type": "Educational Game",
+    "subjects": [
+      "Civics",
+      "Political Science"
+    ],
+    "level": [
+      "School"
+    ],
+    "access": "Free",
+    "login": "Optional",
+    "platform": "Web",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "democracy",
+      "government",
+      "citizenship"
+    ],
+    "featured": false
+  },
+  {
+    "id": 7,
+    "name": "The Stock Market Game",
+    "url": "https://www.stockmarketgame.org/",
+    "description": "An educational stock market simulation for learning investing concepts in a simulated environment.",
+    "category": "Commerce",
+    "subcategory": "Stock Market",
+    "type": "Simulation",
+    "subjects": [
+      "Commerce",
+      "Economics",
+      "Financial Literacy"
+    ],
+    "level": [
+      "School",
+      "University"
+    ],
+    "access": "Free",
+    "login": "Required",
+    "platform": "Web",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "stocks",
+      "investment",
+      "finance"
+    ],
+    "featured": false
+  },
+  {
+    "id": 8,
+    "name": "BBC Bitesize Games",
+    "url": "https://www.bbc.co.uk/bitesize",
+    "description": "Subject-based learning resources, quizzes and interactive activities for school learners.",
+    "category": "General Knowledge",
+    "subcategory": "Learning Activities",
+    "type": "Interactive Activity",
+    "subjects": [
+      "English",
+      "Mathematics",
+      "Science"
+    ],
+    "level": [
+      "Primary",
+      "School"
+    ],
+    "access": "Free",
+    "login": "Not required for many resources",
+    "platform": "Web",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "quiz",
+      "revision",
+      "school"
+    ],
+    "featured": false
+  },
+  {
+    "id": 9,
+    "name": "TypingClub",
+    "url": "https://www.typingclub.com/",
+    "description": "Interactive typing lessons and progress activities for keyboard skill development.",
+    "category": "ICT & Computing",
+    "subcategory": "Digital Skills",
+    "type": "Interactive Activity",
+    "subjects": [
+      "ICT",
+      "Digital Skills"
+    ],
+    "level": [
+      "Primary",
+      "School",
+      "Beginner"
+    ],
+    "access": "Free",
+    "login": "Optional",
+    "platform": "Web",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "typing",
+      "keyboard",
+      "practice"
+    ],
+    "featured": false
+  },
+  {
+    "id": 10,
+    "name": "NASA Climate Kids",
+    "url": "https://climatekids.nasa.gov/",
+    "description": "Explore climate science through games, activities and accessible explanations.",
+    "category": "Environment",
+    "subcategory": "Climate",
+    "type": "Educational Game",
+    "subjects": [
+      "Science",
+      "Geography",
+      "Environment"
+    ],
+    "level": [
+      "Primary",
+      "School"
+    ],
+    "access": "Free",
+    "login": "Not required",
+    "platform": "Web",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "climate",
+      "environment",
+      "games"
+    ],
+    "featured": false
+  },
+  {
+    "id": 11,
+    "name": "Virtual Labs",
+    "url": "https://www.vlab.co.in/",
+    "description": "Online laboratory experiments across science and engineering disciplines.",
+    "category": "Science",
+    "subcategory": "Virtual Experiments",
+    "type": "Virtual Lab",
+    "subjects": [
+      "Physics",
+      "Chemistry",
+      "Biology",
+      "Engineering"
+    ],
+    "level": [
+      "School",
+      "University"
+    ],
+    "access": "Free",
+    "login": "Not required for many labs",
+    "platform": "Web",
+    "language": [
+      "English"
+    ],
+    "tags": [
+      "laboratory",
+      "experiments",
+      "engineering"
+    ],
+    "featured": false
+  },
+  {
+    "id": 12,
+    "name": "OER Commons",
+    "url": "https://www.oercommons.org/",
+    "description": "Discover open educational resources, lessons, activities and interactive learning materials.",
+    "category": "General Knowledge",
+    "subcategory": "Open Learning",
+    "type": "Resource Library",
+    "subjects": [
+      "All Subjects"
+    ],
+    "level": [
+      "All Levels"
+    ],
+    "access": "Free",
+    "login": "Optional",
+    "platform": "Web",
+    "language": [
+      "Multiple"
+    ],
+    "tags": [
+      "OER",
+      "teaching",
+      "learning"
+    ],
+    "featured": false
+  }
+]
