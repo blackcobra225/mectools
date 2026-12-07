@@ -1,48 +1,593 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Discover educational simulations, virtual labs, learning games and interactive activities.">
 <title>MEC EduTools — Explore Learning</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
 <style>
-:root{--ink:#172033;--muted:#68758a;--line:#e7ebf2;--bg:#f6f8fc;--blue:#3867e8;--navy:#172747;--mint:#e7f8f2;--shadow:0 12px 32px #1727470b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:auto;padding:0 34px}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:10}.nav{display:flex;align-items:center;justify-content:space-between;width:100%}.brand{display:flex;gap:11px;align-items:center;font-family:Manrope;font-size:20px;font-weight:800}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#4778f4,#6d54d9);display:grid;place-items:center;color:white;font-size:20px}.navright{display:flex;gap:10px;align-items:center}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 15px;border-radius:11px;font-weight:700}.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}.hero{background:linear-gradient(120deg,#172747,#243f73 60%,#3867e8);color:white;padding:62px 0 56px;overflow:hidden}.hero-inner{max-width:820px}.eyebrow{color:#b8ccff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.hero h1{font:800 clamp(36px,5vw,58px)/1.08 Manrope;margin:14px 0}.hero p{color:#d6e1fa;font-size:17px;line-height:1.65;max-width:650px;margin:0 0 27px}.searchbox{background:#fff;border-radius:15px;padding:8px;display:flex;gap:8px;max-width:760px;box-shadow:0 16px 35px #07142d40}.searchbox input{border:0;outline:0;flex:1;padding:12px;font-size:15px;min-width:0;color:var(--ink)}.searchbox button{border:0;background:var(--blue);color:white;padding:0 23px;border-radius:10px;font-weight:700}.stats{display:flex;gap:40px;margin-top:28px}.stat strong{font:800 25px Manrope;display:block}.stat span{font-size:12px;color:#c7d5f2}.main{padding:34px 0 70px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:0 0 17px}.sectionhead h2{font:800 22px Manrope;margin:0}.sectionhead p{margin:5px 0 0;color:var(--muted);font-size:13px}.category-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:35px}.cat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;text-align:left;transition:.18s;min-height:105px}.cat:hover,.cat.active{border-color:#8ba6ff;box-shadow:0 8px 24px #3867e817;transform:translateY(-2px)}.cat .emoji{font-size:23px;display:block;margin-bottom:10px}.cat b{font-size:13px}.cat small{display:block;color:var(--muted);margin-top:4px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 15px;flex-wrap:wrap}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters select{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;color:#45516a}.resultsline{font-size:13px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 4px 14px #17274705;display:flex;flex-direction:column;min-height:250px;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.cardtop{display:flex;justify-content:space-between;align-items:center;gap:8px}.pill{font-size:10px;font-weight:800;padding:6px 9px;border-radius:20px;background:#edf2ff;color:#355bd0}.free{background:#e9f8f0;color:#188457}.heart{border:0;background:#f4f6fa;border-radius:9px;width:32px;height:32px;font-size:16px;color:#8993a4}.heart.saved{color:#e04b70;background:#fff0f3}.card h3{font:800 17px Manrope;margin:17px 0 7px}.card p{font-size:13px;line-height:1.55;color:var(--muted);margin:0 0 15px}.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;margin-bottom:15px}.tag{font-size:10px;background:#f4f6fa;color:#69758a;padding:5px 8px;border-radius:6px}.cardbottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #f0f2f6;padding-top:13px}.meta{font-size:11px;color:var(--muted)}.visit{color:var(--blue);text-decoration:none;font-size:12px;font-weight:800}.empty{grid-column:1/-1;text-align:center;padding:55px 20px;background:#fff;border:1px dashed #ccd4e2;border-radius:16px;color:var(--muted)}.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:7px}.footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px}.modalback{position:fixed;inset:0;background:#101b32a8;display:none;align-items:center;justify-content:center;padding:20px;z-index:30}.modalback.show{display:flex}.modal{background:white;border-radius:18px;padding:25px;max-width:650px;width:100%;max-height:90vh;overflow:auto}.modal h2{font:800 21px Manrope;margin:0 0 8px}.modal p{color:var(--muted);font-size:13px;line-height:1.55}.modal pre{white-space:pre-wrap;word-break:break-word;background:#f5f7fb;padding:13px;border-radius:10px;font-size:12px}.modalactions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.hidden{display:none!important}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#172747;color:white;padding:12px 18px;border-radius:10px;font-size:13px;z-index:50;box-shadow:var(--shadow)}
-@media(max-width:1000px){.category-grid{grid-template-columns:repeat(4,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.shell{padding:0 16px}.topbar{height:65px}.brand{font-size:17px}.navright .btn:not(.primary){display:none}.hero{padding:43px 0}.hero p{font-size:15px}.stats{gap:22px}.stat strong{font-size:21px}.category-grid{grid-template-columns:repeat(2,1fr);gap:9px}.cat{min-height:92px;padding:13px}.cards{grid-template-columns:1fr}.sectionhead{align-items:start;flex-direction:column}.searchbox button{padding:0 14px}.toolbar{align-items:stretch}.filters{width:100%}.filters select{flex:1;min-width:0}.navright .primary{padding:9px 11px;font-size:12px}}
-</style></head>
+:root{
+--ink:#172033;--muted:#68758a;--line:#e7ebf2;
+--bg:#f6f8fc;--blue:#3867e8;--navy:#172747;
+--mint:#e7f8f2;--shadow:0 12px 32px #1727470b
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.shell{max-width:1440px;margin:auto;padding:0 34px}
+
+.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;width:100%}
+.brand{display:flex;gap:11px;align-items:center;font-family:Manrope;font-size:20px;font-weight:800}
+.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#4778f4,#6d54d9);display:grid;place-items:center;color:white;font-size:20px}
+.navright{display:flex;gap:10px;align-items:center}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 15px;border-radius:11px;font-weight:700}
+.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+
+.hero{background:linear-gradient(120deg,#172747,#243f73 60%,#3867e8);color:white;padding:62px 0 56px;overflow:hidden}
+.hero-inner{max-width:820px}
+.eyebrow{color:#b8ccff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}
+.hero h1{font:800 clamp(36px,5vw,58px)/1.08 Manrope;margin:14px 0}
+.hero p{color:#d6e1fa;font-size:17px;line-height:1.65;max-width:650px;margin:0 0 27px}
+.searchbox{background:#fff;border-radius:15px;padding:8px;display:flex;gap:8px;max-width:760px;box-shadow:0 16px 35px #07142d40}
+.searchbox input{border:0;outline:0;flex:1;padding:12px;font-size:15px;min-width:0;color:var(--ink)}
+.searchbox button{border:0;background:var(--blue);color:white;padding:0 23px;border-radius:10px;font-weight:700}
+.stats{display:flex;gap:40px;margin-top:28px}
+.stat strong{font:800 25px Manrope;display:block}
+.stat span{font-size:12px;color:#c7d5f2}
+
+.main{padding:34px 0 70px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:0 0 17px}
+.sectionhead h2{font:800 22px Manrope;margin:0}
+.sectionhead p{margin:5px 0 0;color:var(--muted);font-size:13px}
+
+/* Category dropdown */
+.category-toolbar{margin-bottom:30px}
+.category-toolbar select{
+width:100%;max-width:460px;padding:14px 16px;
+border:1px solid var(--line);border-radius:12px;
+background:#fff;color:var(--ink);font-size:14px;
+font-weight:600;outline:none;cursor:pointer;
+}
+.category-toolbar select:focus{border-color:#8ba6ff;box-shadow:0 0 0 3px #3867e815}
+
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 15px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters select{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;color:#45516a}
+.resultsline{font-size:13px;color:var(--muted)}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 4px 14px #17274705;display:flex;flex-direction:column;min-height:250px;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.cardtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill{font-size:10px;font-weight:800;padding:6px 9px;border-radius:20px;background:#edf2ff;color:#355bd0}
+.free{background:#e9f8f0;color:#188457}
+.heart{border:0;background:#f4f6fa;border-radius:9px;width:32px;height:32px;font-size:16px;color:#8993a4}
+.heart.saved{color:#e04b70;background:#fff0f3}
+.card h3{font:800 17px Manrope;margin:17px 0 7px}
+.card p{font-size:13px;line-height:1.55;color:var(--muted);margin:0 0 15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;margin-bottom:15px}
+.tag{font-size:10px;background:#f4f6fa;color:#69758a;padding:5px 8px;border-radius:6px}
+.cardbottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #f0f2f6;padding-top:13px}
+.meta{font-size:11px;color:var(--muted)}
+.visit{color:var(--blue);text-decoration:none;font-size:12px;font-weight:800}
+.empty{grid-column:1/-1;text-align:center;padding:55px 20px;background:#fff;border:1px dashed #ccd4e2;border-radius:16px;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:7px}
+
+.footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px}
+.modalback{position:fixed;inset:0;background:#101b32a8;display:none;align-items:center;justify-content:center;padding:20px;z-index:30}
+.modalback.show{display:flex}
+.modal{background:white;border-radius:18px;padding:25px;max-width:650px;width:100%;max-height:90vh;overflow:auto}
+.modal h2{font:800 21px Manrope;margin:0 0 8px}
+.modal p{color:var(--muted);font-size:13px;line-height:1.55}
+.modal pre{white-space:pre-wrap;word-break:break-word;background:#f5f7fb;padding:13px;border-radius:10px;font-size:12px}
+.modalactions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.hidden{display:none!important}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#172747;color:white;padding:12px 18px;border-radius:10px;font-size:13px;z-index:50;box-shadow:var(--shadow)}
+
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+.shell{padding:0 16px}
+.topbar{height:65px}
+.brand{font-size:17px}
+.navright .btn:not(.primary){display:none}
+.hero{padding:43px 0}
+.hero p{font-size:15px}
+.stats{gap:22px}
+.stat strong{font-size:21px}
+.cards{grid-template-columns:1fr}
+.sectionhead{align-items:start;flex-direction:column}
+.searchbox button{padding:0 14px}
+.toolbar{align-items:stretch}
+.filters{width:100%}
+.filters select{flex:1;min-width:0}
+.category-toolbar select{max-width:100%}
+}
+</style>
+</head>
+
 <body>
-<header class="topbar"><div class="shell nav"><div class="brand"><div class="logo">✦</div>MEC EduTools</div><div class="navright"><button class="btn" id="favoritesBtn">♡ Saved</button><button class="btn" id="randomBtn">✧ Surprise me</button><!--<button class="btn primary" id="manageBtn" class="hidden">Manage resources</button>--></div></div></header>
-<section class="hero"><div class="shell"><div class="hero-inner"><div class="eyebrow">A world of interactive learning</div><h1>Explore. Experiment.<br>Understand.</h1><p>Discover simulations, virtual labs, educational games and interactive activities — all organised in one place for curious minds.</p><div class="searchbox"><input id="search" placeholder="Search simulations, subjects, skills..." aria-label="Search resources"><button id="searchBtn">Search&nbsp; →</button></div><div class="stats"><div class="stat"><strong id="resourceCount">12+</strong><span>Learning resources</span></div><div class="stat"><strong id="categoryCount">16</strong><span>Categories</span></div><div class="stat"><strong>Free</strong><span>Discover open resources</span></div></div></div></div></section>
-<br><main class="shell main"><div class="sectionhead"><div><h2>Explore categories</h2><p>Choose a subject area to discover relevant learning tools.</p></div><button class="btn" id="allCategories">View all</button></div><div class="category-grid" id="categoryGrid"></div>
-<div class="sectionhead"><div><h2 id="listingTitle">Discover resources</h2><p>Hand-picked tools to make learning active and engaging.</p></div></div>
-<div class="toolbar"><div class="resultsline" id="resultsLine">Showing all resources</div><div class="filters"><select id="typeFilter"><option value="">All resource types</option></select><select id="accessFilter"><option value="">Any access</option><option>Free</option><option>Freemium</option><option>Paid</option></select><select id="levelFilter"><option value="">All levels</option><option>Primary</option><option>School</option><option>University</option><option>Beginner</option></select><select id="sortFilter"><option value="name">Name A–Z</option><option value="newest">Recently added</option></select></div></div>
-<div class="cards" id="resourceGrid"></div></main>
-<footer class="footer"><div class="shell">© <span id="year"></span> MEC EduTools · A curated directory for interactive learning. Always check each provider's terms and availability.</div></footer>
-<div class="modalback" id="manageModal"><div class="modal"><h2>Manage your resource library</h2><p>Resources are stored in <b>resources.json</b>. You can edit that file directly, import an Excel/CSV spreadsheet, or export your current library as JSON.</p><div class="modalactions"><button class="btn primary" id="downloadJson">Download JSON</button><label class="btn">Import JSON<input type="file" id="jsonInput" accept=".json,application/json" class="hidden"></label><label class="btn">Import Excel / CSV<input type="file" id="sheetInput" accept=".xlsx,.xls,.csv" class="hidden"></label><button class="btn" id="templateBtn">Download spreadsheet template</button></div><p><b>Expected spreadsheet columns:</b> name, url, description, category, subcategory, type, subjects, level, access, login, platform, language, tags, featured. For list fields (subjects, level, language, tags), separate values with commas.</p><p><b>Note:</b> Import replaces the current in-browser resource list. Keep a backup using Download JSON first.</p><div class="modalactions"><button class="btn" id="closeModal">Close</button></div></div></div><div id="toast" class="toast hidden"></div>
+
+<header class="topbar">
+<div class="shell nav">
+<div class="brand"><div class="logo">✦</div>MEC EduTools</div>
+<div class="navright">
+<button class="btn" id="favoritesBtn">♡ Saved</button>
+<button class="btn" id="randomBtn">✧ Surprise me</button>
+<!-- Manage Resources button intentionally removed -->
+</div>
+</div>
+</header>
+
+<section class="hero">
+<div class="shell">
+<div class="hero-inner">
+<div class="eyebrow">A world of interactive learning</div>
+<h1>Explore. Experiment.<br>Understand.</h1>
+<p>Discover simulations, virtual labs, educational games and interactive activities — all organised in one place for curious minds.</p>
+<div class="searchbox">
+<input id="search" placeholder="Search simulations, subjects, skills..." aria-label="Search resources">
+<button id="searchBtn">Search&nbsp; →</button>
+</div>
+<div class="stats">
+<div class="stat"><strong id="resourceCount">12+</strong><span>Learning resources</span></div>
+<div class="stat"><strong id="categoryCount">18</strong><span>Categories</span></div>
+<div class="stat"><strong>Free</strong><span>Discover open resources</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<main class="shell main">
+
+<!-- New category dropdown -->
+<div class="sectionhead">
+<div>
+<h2>Explore by Category</h2>
+<p>Select a subject area to discover relevant learning tools.</p>
+</div>
+</div>
+
+<div class="category-toolbar">
+<select id="categoryFilter" aria-label="Filter by category">
+<option value="">All Categories</option>
+</select>
+</div>
+
+<div class="sectionhead">
+<div>
+<h2 id="listingTitle">Discover resources</h2>
+<p>Hand-picked tools to make learning active and engaging.</p>
+</div>
+</div>
+
+<div class="toolbar">
+<div class="resultsline" id="resultsLine">Showing all resources</div>
+<div class="filters">
+<select id="typeFilter"><option value="">All resource types</option></select>
+<select id="accessFilter">
+<option value="">Any access</option>
+<option>Free</option>
+<option>Freemium</option>
+<option>Paid</option>
+</select>
+<select id="levelFilter">
+<option value="">All levels</option>
+<option>Primary</option>
+<option>School</option>
+<option>University</option>
+<option>Beginner</option>
+</select>
+<select id="sortFilter">
+<option value="name">Name A–Z</option>
+<option value="newest">Recently added</option>
+</select>
+</div>
+</div>
+
+<div class="cards" id="resourceGrid"></div>
+</main>
+
+<footer class="footer">
+<div class="shell">© <span id="year"></span> MEC EduTools · A curated directory for interactive learning. Always check each provider's terms and availability.</div>
+</footer>
+
+<!-- Management modal retained for compatibility with existing management code -->
+<div class="modalback" id="manageModal">
+<div class="modal">
+<h2>Manage your resource library</h2>
+<p>Resources are stored in <b>resources.json</b>. You can edit that file directly, import an Excel/CSV spreadsheet, or export your current library as JSON.</p>
+<div class="modalactions">
+<button class="btn primary" id="downloadJson">Download JSON</button>
+<label class="btn">Import JSON<input type="file" id="jsonInput" accept=".json,application/json" class="hidden"></label>
+<label class="btn">Import Excel / CSV<input type="file" id="sheetInput" accept=".xlsx,.xls,.csv" class="hidden"></label>
+<button class="btn" id="templateBtn">Download spreadsheet template</button>
+</div>
+<p><b>Expected spreadsheet columns:</b> name, url, description, category, subcategory, type, subjects, level, access, login, platform, language, tags, featured. For list fields (subjects, level, language, tags), separate values with commas.</p>
+<p><b>Note:</b> Import replaces the current in-browser resource list. Keep a backup using Download JSON first.</p>
+<div class="modalactions"><button class="btn" id="closeModal">Close</button></div>
+</div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
 <script>
 const CATEGORY_META=[
-["Mathematics","📐"],["Science","🧪"],["ICT & Computing","💻"],["English Language","🔤"],["Tamil Language","📚"],["Geography","🌍"],["History","🏛️"],["Political Science","⚖️"],["Commerce","📊"],["Agriculture","🌱"],["Engineering","⚙️"],["Environment","🌿"],["Health & Life Skills","🩺"],["Arts & Creativity","🎨"],["General Knowledge","🧠"],["Young Scientists","🔬"],["Financial Literacy","💰"],["Languages","🗣️"]];
-let resources=[],activeCategory="",saved=new Set(JSON.parse(localStorage.getItem("edusim_saved")||"[]")),showSaved=false;
+["Mathematics","📐"],["Science","🧪"],["ICT & Computing","💻"],
+["English Language","🔤"],["Tamil Language","📚"],["Geography","🌍"],
+["History","🏛️"],["Political Science","⚖️"],["Commerce","📊"],
+["Agriculture","🌱"],["Engineering","⚙️"],["Environment","🌿"],
+["Health & Life Skills","🩺"],["Arts & Creativity","🎨"],
+["General Knowledge","🧠"],["Young Scientists","🔬"],
+["Financial Literacy","💰"],["Languages","🗣️"]
+];
+
+let resources=[];
+let activeCategory="";
+let saved=new Set(JSON.parse(localStorage.getItem("edusim_saved")||"[]"));
+let showSaved=false;
+
 const $=id=>document.getElementById(id);
-function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),2600)}
-function safeUrl(v){try{let u=new URL(v);return ["http:","https:"].includes(u.protocol)?u.href:"#"}catch{return "#"}}
-function listVal(v){if(Array.isArray(v))return v;if(v==null||v==="")return [];return String(v).split(/[,;|]/).map(x=>x.trim()).filter(Boolean)}
-function normalise(r,i){return {id:r.id??(Date.now()+i),name:String(r.name||r.title||"Untitled resource").trim(),url:safeUrl(r.url||r.link||""),description:String(r.description||r.summary||""),category:String(r.category||"General Knowledge"),subcategory:String(r.subcategory||""),type:String(r.type||"Interactive Activity"),subjects:listVal(r.subjects||r.subject),level:listVal(r.level||r.levels),access:String(r.access||"Free"),login:String(r.login||"Unknown"),platform:String(r.platform||"Web"),language:listVal(r.language||"English"),tags:listVal(r.tags||r.keywords),featured:r.featured===true||String(r.featured).toLowerCase()==="true"}}
-async function load(){try{const r=await fetch("resources.json");if(!r.ok)throw Error();resources=(await r.json()).map(normalise)}catch{resources=JSON.parse(localStorage.getItem("edusim_resources")||"[]").map(normalise);if(!resources.length)resources=sampleData.map(normalise)}render()}
-const sampleData=[{name:"PhET Interactive Simulations",url:"https://phet.colorado.edu/",description:"Interactive science and mathematics simulations.",category:"Science",type:"Interactive Simulation",access:"Free",featured:true},{name:"GeoGebra",url:"https://www.geogebra.org/",description:"Dynamic tools for geometry, algebra and statistics.",category:"Mathematics",type:"Interactive Activity",access:"Free"}];
-function persist(){localStorage.setItem("edusim_resources",JSON.stringify(resources))}
-function renderCategories(){const counts={};resources.forEach(r=>counts[r.category]=(counts[r.category]||0)+1);$("categoryGrid").innerHTML=CATEGORY_META.map(([name,emoji])=>`<button class="cat ${activeCategory===name?"active":""}" data-cat="${esc(name)}"><span class="emoji">${emoji}</span><b>${esc(name)}</b><small>${counts[name]||0} resources</small></button>`).join("");$("categoryGrid").querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{activeCategory=activeCategory===b.dataset.cat?"":b.dataset.cat;showSaved=false;render()})}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function render(){renderCategories();const q=$("search").value.toLowerCase().trim(),type=$("typeFilter").value,access=$("accessFilter").value,level=$("levelFilter").value,sort=$("sortFilter").value;let rows=resources.filter(r=>{const hay=[r.name,r.description,r.category,r.subcategory,r.type,...r.subjects,...r.tags].join(" ").toLowerCase();return(!q||hay.includes(q))&&(!activeCategory||r.category===activeCategory)&&(!type||r.type===type)&&(!access||r.access===access)&&(!level||r.level.includes(level))&&(!showSaved||saved.has(String(r.id)))});if(sort==="name")rows.sort((a,b)=>a.name.localeCompare(b.name));else rows.sort((a,b)=>Number(b.id)-Number(a.id));$("resourceCount").textContent=resources.length+"+";$("categoryCount").textContent=new Set(resources.map(r=>r.category)).size;$("resultsLine").textContent=`Showing ${rows.length} of ${resources.length} resources`;$("listingTitle").textContent=showSaved?"Your saved resources":activeCategory||"Discover resources";const types=[...new Set(resources.map(r=>r.type).filter(Boolean))].sort(),cur=$("typeFilter").value;$("typeFilter").innerHTML='<option value="">All resource types</option>'+types.map(t=>`<option>${esc(t)}</option>`).join("");$("typeFilter").value=cur;$("resourceGrid").innerHTML=rows.length?rows.map(r=>`<article class="card"><div class="cardtop"><span class="pill">${esc(r.category)}</span><button class="heart ${saved.has(String(r.id))?"saved":""}" data-save="${esc(r.id)}" title="Save resource">${saved.has(String(r.id))?"♥":"♡"}</button></div><h3>${esc(r.name)}</h3><p>${esc(r.description)}</p><div class="tags"><span class="tag">${esc(r.type)}</span><span class="tag ${r.access==="Free"?"free":""}">${esc(r.access)}</span>${r.level.slice(0,2).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div><div class="cardbottom"><span class="meta">${esc(r.platform)} · ${esc(r.login)}</span>${r.url!=="#" ? `<a class="visit" href="${esc(r.url)}" target="_blank" rel="noopener">Visit platform ↗</a>`:"<span class='meta'>Link not set</span>"}</div></article>`).join(""):'<div class="empty"><b>No resources found</b>Try changing your search or filters.</div>';$("resourceGrid").querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>{let id=String(b.dataset.save);saved.has(id)?saved.delete(id):saved.add(id);localStorage.setItem("edusim_saved",JSON.stringify([...saved]));render()})}
-["search","typeFilter","accessFilter","levelFilter","sortFilter"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",()=>{if(id==="search"){activeCategory="";showSaved=false}render()}));$("searchBtn").onclick=()=>render();$("allCategories").onclick=()=>{activeCategory="";render()};$("favoritesBtn").onclick=()=>{showSaved=!showSaved;activeCategory="";render()};$("randomBtn").onclick=()=>{if(!resources.length)return;let r=resources[Math.floor(Math.random()*resources.length)];toast("Try: "+r.name);if(r.url!=="#")window.open(r.url,"_blank","noopener")};
-$("closeModal").onclick=()=>$("manageModal").classList.remove("show");$("manageModal").onclick=e=>{if(e.target===$("manageModal"))$("manageModal").classList.remove("show")};
-function download(name,content,type){const blob=new Blob([content],{type}),a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
-$("downloadJson").onclick=()=>download("resources.json",JSON.stringify(resources,null,2),"application/json");
-$("jsonInput").onchange=async e=>{try{const data=JSON.parse(await e.target.files[0].text());if(!Array.isArray(data))throw Error("JSON root must be an array");resources=data.map(normalise);persist();render();toast("JSON imported successfully")}catch(err){alert("Could not import JSON: "+err.message)}e.target.value=""};
-$("sheetInput").onchange=async e=>{try{const file=e.target.files[0];let rows;if(file.name.toLowerCase().endsWith(".csv")){const txt=await file.text();rows=parseCSV(txt)}else{if(!window.XLSX)throw Error("Excel reader could not load. Check internet connection or use CSV.");const wb=XLSX.read(await file.arrayBuffer(),{type:"array"});rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:""})}if(!rows.length)throw Error("No rows found");resources=rows.map(normalise);persist();render();toast(rows.length+" resources imported")}catch(err){alert("Import failed: "+err.message)}e.target.value=""};
-function parseCSV(t){const lines=t.replace(/^\uFEFF/,"").split(/\r?\n/).filter(x=>x.trim());if(!lines.length)return[];const parse=line=>{let a=[],v="",q=false;for(let i=0;i<line.length;i++){let c=line[i];if(c==='"'&&line[i+1]==='"'&&q){v+='"';i++}else if(c==='"')q=!q;else if(c===","&&!q){a.push(v);v=""}else v+=c}a.push(v);return a};const h=parse(lines.shift()).map(x=>x.trim().toLowerCase());return lines.map(l=>Object.fromEntries(parse(l).map((v,i)=>[h[i],v])))}
-$("templateBtn").onclick=()=>{const rows=[{name:"Example Simulation",url:"https://example.com",description:"Short description",category:"Science",subcategory:"Physics",type:"Interactive Simulation",subjects:"Physics, Science",level:"School, Beginner",access:"Free",login:"Not required",platform:"Web",language:"English",tags:"physics, experiment",featured:"false"}];if(window.XLSX){const ws=XLSX.utils.json_to_sheet(rows);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Resources");XLSX.writeFile(wb,"edusim_resource_template.xlsx")}else download("edusim_resource_template.csv",Object.keys(rows[0]).join(",")+"\n"+Object.values(rows[0]).join(","),"text/csv")};
-$("year").textContent=new Date().getFullYear();load();
-</script></body></html>
+
+function toast(msg){
+$("toast").textContent=msg;
+$("toast").classList.remove("hidden");
+setTimeout(()=>$("toast").classList.add("hidden"),2600);
+}
+
+function safeUrl(v){
+try{
+let u=new URL(v);
+return ["http:","https:"].includes(u.protocol)?u.href:"#";
+}catch{return "#"}
+}
+
+function listVal(v){
+if(Array.isArray(v))return v;
+if(v==null||v==="")return [];
+return String(v).split(/[,;|]/).map(x=>x.trim()).filter(Boolean);
+}
+
+function normalise(r,i){
+return {
+id:r.id??(Date.now()+i),
+name:String(r.name||r.title||"Untitled resource").trim(),
+url:safeUrl(r.url||r.link||""),
+description:String(r.description||r.summary||""),
+category:String(r.category||"General Knowledge").trim(),
+subcategory:String(r.subcategory||""),
+type:String(r.type||"Interactive Activity"),
+subjects:listVal(r.subjects||r.subject),
+level:listVal(r.level||r.levels),
+access:String(r.access||"Free"),
+login:String(r.login||"Unknown"),
+platform:String(r.platform||"Web"),
+language:listVal(r.language||"English"),
+tags:listVal(r.tags||r.keywords),
+featured:r.featured===true||String(r.featured).toLowerCase()==="true"
+};
+}
+
+async function load(){
+try{
+const r=await fetch("resources.json");
+if(!r.ok)throw Error();
+resources=(await r.json()).map(normalise);
+}catch{
+resources=JSON.parse(localStorage.getItem("edusim_resources")||"[]").map(normalise);
+if(!resources.length)resources=sampleData.map(normalise);
+}
+render();
+}
+
+const sampleData=[
+{
+name:"PhET Interactive Simulations",
+url:"https://phet.colorado.edu/",
+description:"Interactive science and mathematics simulations.",
+category:"Science",
+type:"Interactive Simulation",
+access:"Free",
+featured:true
+},
+{
+name:"GeoGebra",
+url:"https://www.geogebra.org/",
+description:"Dynamic tools for geometry, algebra and statistics.",
+category:"Mathematics",
+type:"Interactive Activity",
+access:"Free"
+}
+];
+
+function persist(){
+localStorage.setItem("edusim_resources",JSON.stringify(resources));
+}
+
+function esc(s){
+return String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+/* Dynamically build category dropdown */
+function renderCategories(){
+const select=$("categoryFilter");
+
+const categories=[...new Set([
+...CATEGORY_META.map(([name])=>name),
+...resources.map(r=>r.category).filter(Boolean)
+])].sort((a,b)=>a.localeCompare(b));
+
+select.innerHTML=
+'<option value="">All Categories</option>'+
+categories.map(name=>
+`<option value="${esc(name)}">${esc(name)}</option>`
+).join("");
+
+select.value=activeCategory;
+}
+
+function render(){
+renderCategories();
+
+const q=$("search").value.toLowerCase().trim();
+const type=$("typeFilter").value;
+const access=$("accessFilter").value;
+const level=$("levelFilter").value;
+const sort=$("sortFilter").value;
+
+let rows=resources.filter(r=>{
+const hay=[
+r.name,r.description,r.category,r.subcategory,r.type,
+...r.subjects,...r.tags
+].join(" ").toLowerCase();
+
+return (!q||hay.includes(q))&&
+(!activeCategory||r.category===activeCategory)&&
+(!type||r.type===type)&&
+(!access||r.access===access)&&
+(!level||r.level.includes(level))&&
+(!showSaved||saved.has(String(r.id)));
+});
+
+if(sort==="name"){
+rows.sort((a,b)=>a.name.localeCompare(b.name));
+}else{
+rows.sort((a,b)=>Number(b.id)-Number(a.id));
+}
+
+$("resourceCount").textContent=resources.length+"+";
+$("categoryCount").textContent=new Set(resources.map(r=>r.category)).size;
+
+$("resultsLine").textContent=`Showing ${rows.length} of ${resources.length} resources`;
+
+$("listingTitle").textContent=
+showSaved?"Your saved resources":
+activeCategory||"Discover resources";
+
+const types=[...new Set(resources.map(r=>r.type).filter(Boolean))].sort();
+const cur=$("typeFilter").value;
+
+$("typeFilter").innerHTML=
+'<option value="">All resource types</option>'+
+types.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join("");
+
+$("typeFilter").value=cur;
+
+$("resourceGrid").innerHTML=rows.length?
+rows.map(r=>`
+<article class="card">
+<div class="cardtop">
+<span class="pill">${esc(r.category)}</span>
+<button class="heart ${saved.has(String(r.id))?"saved":""}" data-save="${esc(r.id)}" title="Save resource">
+${saved.has(String(r.id))?"♥":"♡"}
+</button>
+</div>
+<h3>${esc(r.name)}</h3>
+<p>${esc(r.description)}</p>
+<div class="tags">
+<span class="tag">${esc(r.type)}</span>
+<span class="tag ${r.access==="Free"?"free":""}">${esc(r.access)}</span>
+${r.level.slice(0,2).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}
+</div>
+<div class="cardbottom">
+<span class="meta">${esc(r.platform)} · ${esc(r.login)}</span>
+${r.url!=="#"?
+`<a class="visit" href="${esc(r.url)}" target="_blank" rel="noopener">Visit platform ↗</a>`:
+"<span class='meta'>Link not set</span>"}
+</div>
+</article>
+`).join(""):
+'<div class="empty"><b>No resources found</b>Try changing your search or filters.</div>';
+
+$("resourceGrid").querySelectorAll("[data-save]").forEach(b=>{
+b.onclick=()=>{
+let id=String(b.dataset.save);
+saved.has(id)?saved.delete(id):saved.add(id);
+localStorage.setItem("edusim_saved",JSON.stringify([...saved]));
+render();
+};
+});
+}
+
+/* Search and filters */
+["search","typeFilter","accessFilter","levelFilter","sortFilter"].forEach(id=>{
+$(id).addEventListener(id==="search"?"input":"change",()=>{
+if(id==="search"){
+activeCategory="";
+showSaved=false;
+}
+render();
+});
+});
+
+$("searchBtn").onclick=()=>render();
+
+/* Category dropdown change */
+$("categoryFilter").onchange=e=>{
+activeCategory=e.target.value;
+showSaved=false;
+render();
+};
+
+/* Saved resources */
+$("favoritesBtn").onclick=()=>{
+showSaved=!showSaved;
+activeCategory="";
+render();
+};
+
+/* Random resource */
+$("randomBtn").onclick=()=>{
+if(!resources.length)return;
+let r=resources[Math.floor(Math.random()*resources.length)];
+toast("Try: "+r.name);
+if(r.url!=="#")window.open(r.url,"_blank","noopener");
+};
+
+/* Modal functions retained */
+$("closeModal").onclick=()=>$("manageModal").classList.remove("show");
+
+$("manageModal").onclick=e=>{
+if(e.target===$("manageModal"))
+$("manageModal").classList.remove("show");
+};
+
+/* Download helper */
+function download(name,content,type){
+const blob=new Blob([content],{type});
+const a=document.createElement("a");
+const u=URL.createObjectURL(blob);
+a.href=u;
+a.download=name;
+a.click();
+URL.revokeObjectURL(u);
+}
+
+/* JSON export */
+$("downloadJson").onclick=()=>{
+download("resources.json",JSON.stringify(resources,null,2),"application/json");
+};
+
+/* JSON import */
+$("jsonInput").onchange=async e=>{
+try{
+const data=JSON.parse(await e.target.files[0].text());
+if(!Array.isArray(data))throw Error("JSON root must be an array");
+resources=data.map(normalise);
+persist();
+render();
+toast("JSON imported successfully");
+}catch(err){
+alert("Could not import JSON: "+err.message);
+}
+e.target.value="";
+};
+
+/* Excel / CSV import */
+$("sheetInput").onchange=async e=>{
+try{
+const file=e.target.files[0];
+let rows;
+
+if(file.name.toLowerCase().endsWith(".csv")){
+const txt=await file.text();
+rows=parseCSV(txt);
+}else{
+if(!window.XLSX)throw Error("Excel reader could not load. Check internet connection or use CSV.");
+const wb=XLSX.read(await file.arrayBuffer(),{type:"array"});
+rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:""});
+}
+
+if(!rows.length)throw Error("No rows found");
+
+resources=rows.map(normalise);
+persist();
+render();
+toast(rows.length+" resources imported");
+
+}catch(err){
+alert("Import failed: "+err.message);
+}
+e.target.value="";
+};
+
+/* CSV parser */
+function parseCSV(t){
+const lines=t.replace(/^\uFEFF/,"").split(/\r?\n/).filter(x=>x.trim());
+if(!lines.length)return[];
+
+const parse=line=>{
+let a=[],v="",q=false;
+for(let i=0;i<line.length;i++){
+let c=line[i];
+if(c==='"'&&line[i+1]==='"'&&q){
+v+='"';i++;
+}else if(c==='"'){
+q=!q;
+}else if(c===","&&!q){
+a.push(v);v="";
+}else{
+v+=c;
+}
+}
+a.push(v);
+return a;
+};
+
+const h=parse(lines.shift()).map(x=>x.trim().toLowerCase());
+
+return lines.map(l=>
+Object.fromEntries(parse(l).map((v,i)=>[h[i],v]))
+);
+}
+
+/* Spreadsheet template */
+$("templateBtn").onclick=()=>{
+const rows=[{
+name:"Example Simulation",
+url:"https://example.com",
+description:"Short description",
+category:"Science",
+subcategory:"Physics",
+type:"Interactive Simulation",
+subjects:"Physics, Science",
+level:"School, Beginner",
+access:"Free",
+login:"Not required",
+platform:"Web",
+language:"English",
+tags:"physics, experiment",
+featured:"false"
+}];
+
+if(window.XLSX){
+const ws=XLSX.utils.json_to_sheet(rows);
+const wb=XLSX.utils.book_new();
+XLSX.utils.book_append_sheet(wb,ws,"Resources");
+XLSX.writeFile(wb,"edusim_resource_template.xlsx");
+}else{
+download(
+"edusim_resource_template.csv",
+Object.keys(rows[0]).join(",")+"\n"+Object.values(rows[0]).join(","),
+"text/csv"
+);
+}
+};
+
+$("year").textContent=new Date().getFullYear();
+load();
+</script>
+
+</body>
+</html>
